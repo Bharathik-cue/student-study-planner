@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Student Study Planner</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <main id="loginScreen" class="login-screen">
+    <section class="login-art">
+      <a class="brand brand-light" href="#"><span class="brand-mark"><i class="bi bi-journal-bookmark-fill"></i></span> studyflow</a>
+      <div class="login-art-copy">
+        <span class="eyebrow">YOUR SPACE TO GROW</span>
+        <h1>Small steps.<br><span>Big futures.</span></h1>
+        <p>Bring your classes, goals, and study sessions into one calm, focused space.</p>
+        <div class="art-note"><span class="note-icon"><i class="bi bi-stars"></i></span><span><strong>Make progress feel simple</strong><small>Your next great study day starts here.</small></span></div>
+      </div>
+      <div class="art-orb orb-one"></div><div class="art-orb orb-two"></div>
+      <span class="art-footer">A little more focus, every day.</span>
+    </section>
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="mobile-brand brand"><span class="brand-mark"><i class="bi bi-journal-bookmark-fill"></i></span> studyflow</div>
+        <div class="login-heading"><span class="eyebrow">WELCOME BACK</span><h2>Sign in to your space</h2><p>Pick up right where your learning left off.</p></div>
+        <form id="loginForm">
+          <label class="form-label" for="username">Username</label>
+          <div class="input-with-icon mb-3"><i class="bi bi-person"></i><input id="username" name="username" class="form-control" autocomplete="username" placeholder="Enter your username" required></div>
+          <label class="form-label" for="password">Password</label>
+          <div class="input-with-icon password-wrap"><i class="bi bi-lock"></i><input id="password" name="password" type="password" class="form-control" autocomplete="current-password" placeholder="Enter your password" required><button id="togglePassword" class="password-toggle" type="button" aria-label="Show password"><i class="bi bi-eye"></i></button></div>
+          <div id="loginError" class="login-error" role="alert"></div>
+          <button class="btn btn-primary w-100 login-submit" type="submit"><span>Sign in</span><i class="bi bi-arrow-right"></i></button>
+        </form>
+        <div class="login-hint"><i class="bi bi-shield-check"></i><span>Personal space, just for you.</span></div>
+      </div>
+      <div class="login-bottom">STUDENT STUDY PLANNER <span>·</span> MADE FOR YOUR NEXT CHAPTER</div>
+    </section>
+  </main>
+
+  <div id="appShell" class="app-shell d-none">
+    <aside id="sidebar" class="sidebar">
+      <a href="#" class="brand"><span class="brand-mark"><i class="bi bi-journal-bookmark-fill"></i></span><span class="brand-name">studyflow</span></a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><i class="bi bi-grid-1x2"></i><span>Overview</span></button>
+        <button class="nav-link" data-page="timetable"><i class="bi bi-calendar-week"></i><span>Study timetable</span></button>
+        <button class="nav-link" data-page="tasks"><i class="bi bi-check2-square"></i><span>My tasks</span><span id="navTaskCount" class="nav-count">0</span></button>
+        <button class="nav-link" data-page="exams"><i class="bi bi-bell"></i><span>Exam reminders</span></button>
+        <button class="nav-link" data-page="progress"><i class="bi bi-graph-up-arrow"></i><span>Progress tracker</span></button>
+        <button class="nav-link" data-page="subjects"><i class="bi bi-book"></i><span>Subjects</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><div class="tip-spark"><i class="bi bi-lightning-charge-fill"></i></div><strong>Keep your momentum</strong><p>A focused 25 minutes is a great place to start.</p></div>
+        <button id="logoutButton" class="nav-link logout-link"><i class="bi bi-box-arrow-left"></i><span>Log out</span></button>
+        <div class="profile-mini"><div class="avatar">AM</div><div class="profile-copy"><strong id="profileName">Student</strong><small>Student account</small></div><i class="bi bi-three-dots"></i></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button id="sidebarToggle" class="icon-button mobile-menu" aria-label="Toggle menu"><i class="bi bi-list"></i></button><div class="breadcrumb-label"><span>Workspace</span><i class="bi bi-chevron-right"></i><strong id="pageCrumb">Overview</strong></div></div>
+        <div class="topbar-actions"><div class="today-label"><i class="bi bi-calendar3"></i><span id="headerDate"></span></div><button id="themeToggle" class="icon-button" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi bi-moon-stars"></i></button><button id="notificationButton" class="icon-button notification-button" title="Enable browser notifications" aria-label="Enable notifications"><i class="bi bi-bell"></i><span class="notification-dot"></span></button><div class="top-avatar">AM</div></div>
+      </header>
+      <div class="page-content">
+        <section id="page-dashboard" class="page-section active">
+          <div class="welcome-row"><div><div class="eyebrow" id="currentDate"></div><h1>Good <span id="greeting"></span>, <span id="welcomeName">student</span> <span class="wave">✦</span></h1><p>Ready to make today count? Here's your learning at a glance.</p></div><button class="btn btn-primary" data-action="add-task"><i class="bi bi-plus-lg"></i> Add a task</button></div>
+          <div class="hero-banner"><div class="hero-content"><span class="hero-kicker"><i class="bi bi-stars"></i> YOUR WEEKLY FOCUS</span><h2>Every session brings<br>you closer to <em>your goals.</em></h2><p>Stay consistent, celebrate the small wins, and trust your progress.</p><button class="hero-link" data-page-link="progress">See your progress <i class="bi bi-arrow-up-right"></i></button></div><div class="hero-graphic"><div class="hero-ring ring-back"></div><div class="hero-ring ring-front"></div><div class="hero-graphic-center"><i class="bi bi-book-half"></i><span>FOCUS</span></div><span class="hero-float float-one"><i class="bi bi-check-circle-fill"></i> One step at a time</span><span class="hero-float float-two"><i class="bi bi-stars"></i> You've got this</span></div></div>
+          <div class="section-heading"><div><span class="eyebrow">YOUR OVERVIEW</span><h2>Study snapshot</h2></div><span class="subtle-text">Your progress, beautifully in focus</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon purple"><i class="bi bi-layers"></i></span></div><div class="stat-value" id="statTotal">0</div><div class="stat-foot"><span class="stat-foot-icon"><i class="bi bi-list-check"></i></span>Across all your subjects</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green"><i class="bi bi-check2-circle"></i></span></div><div class="stat-value" id="statCompleted">0</div><div class="stat-foot"><span class="stat-foot-icon green-text"><i class="bi bi-graph-up-arrow"></i></span>Little wins add up</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Still to do</span><span class="stat-icon amber"><i class="bi bi-hourglass-split"></i></span></div><div class="stat-value" id="statPending">0</div><div class="stat-foot"><span class="stat-foot-icon amber-text"><i class="bi bi-stars"></i></span>You're making progress</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Study time</span><span class="stat-icon blue"><i class="bi bi-stopwatch"></i></span></div><div class="stat-value"><span id="statHours">0</span><small> hrs</small></div><div class="stat-foot"><span class="stat-foot-icon blue-text"><i class="bi bi-clock-history"></i></span>Total logged sessions</div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="content-card progress-card"><div class="card-heading"><div><span class="eyebrow">KEEP IT UP</span><h3>Your overall progress</h3></div><span id="progressPercent" class="progress-number">0%</span></div><div class="overall-progress"><div id="overallProgressBar" class="progress-fill"></div></div><div class="progress-meta"><span id="progressCompletedLabel">0 tasks completed</span><span id="progressPendingLabel">0 left to go</span></div><div class="progress-lower"><div class="mini-chart-label"><span>Weekly study hours</span><small>Last 7 days</small></div><div id="weeklyBars" class="weekly-bars"></div></div></article>
+            <article class="content-card exams-card"><div class="card-heading"><div><span class="eyebrow">ON YOUR RADAR</span><h3>Upcoming exams</h3></div><button class="text-action" data-page-link="exams">View all <i class="bi bi-arrow-right"></i></button></div><div id="dashboardExams" class="exam-list"></div></article>
+          </div>
+          <article class="content-card today-card"><div class="card-heading"><div><span class="eyebrow">MAKE TODAY COUNT</span><h3>Coming up next</h3></div><button class="text-action" data-page-link="timetable">Open timetable <i class="bi bi-arrow-right"></i></button></div><div id="dashboardTimetable" class="next-list"></div></article>
+        </section>
+
+        <section id="page-timetable" class="page-section">
+          <div class="page-title-row"><div><span class="eyebrow">PLAN YOUR FOCUS</span><h1>Study timetable</h1><p>Give your goals a little space on the calendar.</p></div><button class="btn btn-primary" data-action="add-timetable"><i class="bi bi-plus-lg"></i> Add study session</button></div>
+          <div class="content-card"><div class="toolbar"><div class="tab-pills"><button class="pill active" data-timetable-view="week">This week</button><button class="pill" data-timetable-view="all">All sessions</button></div><input id="timetableDateFilter" class="form-control date-filter" type="date" aria-label="Filter timetable by date"></div><div id="timetableList" class="schedule-list"></div></div>
+        </section>
+
+        <section id="page-tasks" class="page-section">
+          <div class="page-title-row"><div><span class="eyebrow">ONE THING AT A TIME</span><h1>My tasks</h1><p>Turn your study goals into small, satisfying wins.</p></div><button class="btn btn-primary" data-action="add-task"><i class="bi bi-plus-lg"></i> New task</button></div>
+          <div class="content-card"><div class="toolbar task-toolbar"><div class="tab-pills"><button class="pill active" data-task-filter="all">All <span id="filterAllCount">0</span></button><button class="pill" data-task-filter="pending">Pending <span id="filterPendingCount">0</span></button><button class="pill" data-task-filter="completed">Completed <span id="filterCompletedCount">0</span></button></div><select id="taskSubjectFilter" class="form-select compact-select"><option value="">All subjects</option></select></div><div id="taskList" class="task-list"></div></div>
+        </section>
+
+        <section id="page-exams" class="page-section">
+          <div class="page-title-row"><div><span class="eyebrow">A LITTLE PREP GOES A LONG WAY</span><h1>Exam reminders</h1><p>Keep important dates in sight and feel ready when they arrive.</p></div><button class="btn btn-primary" data-action="add-exam"><i class="bi bi-plus-lg"></i> Add an exam</button></div>
+          <div id="examGrid" class="exam-grid"></div>
+        </section>
+
+        <section id="page-progress" class="page-section">
+          <div class="page-title-row"><div><span class="eyebrow">LOOK HOW FAR YOU'VE COME</span><h1>Progress tracker</h1><p>Small, steady effort builds something remarkable.</p></div><button class="btn btn-primary" data-action="add-session"><i class="bi bi-plus-lg"></i> Log study time</button></div>
+          <div class="stats-grid compact-stats">
+            <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon green"><i class="bi bi-check2-circle"></i></span></div><div class="stat-value" id="progressCompleted">0</div><div class="stat-foot">Keep collecting those wins</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Tasks pending</span><span class="stat-icon amber"><i class="bi bi-hourglass-split"></i></span></div><div class="stat-value" id="progressPending">0</div><div class="stat-foot">One step at a time</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Completion rate</span><span class="stat-icon purple"><i class="bi bi-bullseye"></i></span></div><div class="stat-value"><span id="progressRate">0</span><small>%</small></div><div class="stat-foot">Your goals are in reach</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Hours studied</span><span class="stat-icon blue"><i class="bi bi-stopwatch"></i></span></div><div class="stat-value"><span id="progressHours">0</span><small> hrs</small></div><div class="stat-foot">Every minute matters</div></article>
+          </div>
+          <div class="dashboard-grid progress-page-grid"><article class="content-card"><div class="card-heading"><div><span class="eyebrow">ACROSS YOUR CLASSES</span><h3>Subject-wise progress</h3></div></div><div id="subjectProgressList" class="subject-progress-list"></div></article><article class="content-card"><div class="card-heading"><div><span class="eyebrow">A WEEK OF LEARNING</span><h3>Daily study hours</h3></div></div><div id="progressWeeklyBars" class="weekly-bars large-bars"></div></article></div>
+        </section>
+
+        <section id="page-subjects" class="page-section">
+          <div class="page-title-row"><div><span class="eyebrow">YOUR LEARNING, ORGANIZED</span><h1>Subjects</h1><p>All your classes together in one colorful place.</p></div><button class="btn btn-primary" data-action="add-subject"><i class="bi bi-plus-lg"></i> Add subject</button></div>
+          <div id="subjectGrid" class="subject-grid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal fade" id="recordModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content planner-modal">
+      <div class="modal-header"><div><span class="eyebrow" id="modalEyebrow">MAKE A PLAN</span><h2 id="modalTitle" class="modal-title">Add a task</h2></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <form id="recordForm"><div class="modal-body"><div id="formFields" class="row g-3"></div><div id="formError" class="form-error"></div></div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary"><i class="bi bi-check2"></i> Save</button></div></form>
+    </div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
